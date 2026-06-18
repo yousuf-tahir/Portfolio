@@ -1208,3 +1208,28 @@
   background-position: center center;
   background-size: 100% 100%;
 }
+
+/* ─── View Project Button (on project cards) ─── */
+.viewProjectBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-head);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  /* margin-left: auto;  ← REMOVE OR COMMENT THIS LINE */
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.viewProjectBtn:hover {
+  background: #7d2465;
+  border-color: #7d2465;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(106, 30, 85, 0.4);
+}

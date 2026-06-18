@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import styles from "./page.module.css";
+import Navbar from "./components/Navbar";
 
 // ─── Scroll Animation Hook ───────────────────────────────────────────────────
 function useScrollReveal() {
@@ -20,93 +22,6 @@ function useScrollReveal() {
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
-}
-
-// ─── Active Section Hook ──────────────────────────────────────────────────────
-function useActiveSection() {
-  const [active, setActive] = useState("home");
-  useEffect(() => {
-    const sections = ["home", "about", "skills", "projects", "contact"];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-40% 0px -55% 0px" }
-    );
-    sections.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
-  }, []);
-  return active;
-}
-
-// ─── Navbar ───────────────────────────────────────────────────────────────────
-function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const active = useActiveSection();
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollTo = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-    setMenuOpen(false);
-  };
-
-  const links = ["home", "about", "skills", "projects", "contact"];
-
-  return (
-    <nav className={`${styles.navbar} ${scrolled ? styles.navScrolled : ""}`}>
-      <div className={styles.navInner}>
-        <button className={styles.navBrand} onClick={() => scrollTo("home")}>
-          Yousuf Tahir
-        </button>
-
-        <ul className={styles.navLinks}>
-          {links.map((link) => (
-            <li key={link}>
-              <button
-                className={`${styles.navLink} ${active === link ? styles.navLinkActive : ""}`}
-                onClick={() => scrollTo(link)}
-              >
-                {link.charAt(0).toUpperCase() + link.slice(1)}
-              </button>
-            </li>
-          ))}
-        </ul>
-
-        <button
-          className={`${styles.hamburger} ${menuOpen ? styles.hamburgerOpen : ""}`}
-          onClick={() => setMenuOpen((v) => !v)}
-          aria-label="Toggle menu"
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-      </div>
-
-      <div className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ""}`}>
-        {links.map((link) => (
-          <button
-            key={link}
-            className={`${styles.mobileLink} ${active === link ? styles.navLinkActive : ""}`}
-            onClick={() => scrollTo(link)}
-          >
-            {link.charAt(0).toUpperCase() + link.slice(1)}
-          </button>
-        ))}
-      </div>
-    </nav>
-  );
 }
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────
@@ -140,7 +55,6 @@ function Hero() {
             Contact Me
           </button>
         </div>
-
         <p className={styles.heroQuote}>
           &ldquo;Nothing is never<br />Not worth trying&rdquo;
         </p>
@@ -302,9 +216,10 @@ const projectsData = [
     description:
       "Built a complete Learning Management System with admin, teacher, and student dashboards. Features: Attendance, Grading System, Role‑based login, and Time Table Generation.",
     stack: ["React.js", "Node.js", "MongoDB", "JWT Auth", "Cloud Storage"],
-    github: "#",
+    
     live: null,
     tag: "Web App",
+    slug: "/projects/school-lms",
   },
   {
     number: "02",
@@ -312,9 +227,10 @@ const projectsData = [
     description:
       "Developed the official Pulmovision website and connected it to their mobile app via ngrok live tunneling. Enabled real‑time data sync, patient analytics, and device integration.",
     stack: ["React.js", "Node.js", "Express", "MongoDB", "Socket.io", "Ngrok", "Cloudinary"],
-    github: "#",
+    
     live: null,
     tag: "Full‑Stack",
+    slug: null,
   },
   {
     number: "03",
@@ -325,10 +241,13 @@ const projectsData = [
     github: "#",
     live: null,
     tag: "AI System",
+    slug: null,
   },
 ];
 
 function Projects() {
+  const router = useRouter();
+
   return (
     <section id="projects" className={styles.section}>
       <div className={styles.sectionInner}>
@@ -357,17 +276,7 @@ function Projects() {
                 ))}
               </div>
               <div className={styles.projectLinks}>
-                <a
-                  href={project.github}
-                  className={styles.projectLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                  </svg>
-                  GitHub
-                </a>
+               
                 {project.live && (
                   <a
                     href={project.live}
@@ -383,6 +292,16 @@ function Projects() {
                     Live Demo
                   </a>
                 )}
+                {/* ── View Project button — only shows if slug exists ── */}
+                {project.slug && (
+                  <button
+                    className={styles.viewProjectBtn}
+                    onClick={() => router.push(project.slug)}
+                  >
+                    View Project
+                    <span className={styles.btnArrow}>→</span>
+                  </button>
+                )}
               </div>
             </div>
           ))}
@@ -395,7 +314,7 @@ function Projects() {
 // ─── Contact ──────────────────────────────────────────────────────────────────
 function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [status, setStatus] = useState("idle"); // idle | loading | success | error
+  const [status, setStatus] = useState("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
   const handleChange = (e) =>
@@ -407,19 +326,15 @@ function Contact() {
       setStatus("error");
       return;
     }
-
     setStatus("loading");
     setErrorMsg("");
-
     try {
       const res = await fetch("/api/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-
       const data = await res.json();
-
       if (res.ok) {
         setStatus("success");
         setForm({ name: "", email: "", message: "" });
@@ -442,16 +357,13 @@ function Contact() {
         <p className={styles.sectionSubtitle} data-reveal>
           Have a project in mind or want to collaborate? I&apos;m always open to new opportunities.
         </p>
-
         <div className={styles.contactGrid}>
-          {/* Left: Info */}
           <div className={styles.contactInfo} data-reveal>
             <h3 className={styles.contactInfoTitle}>Get In Touch</h3>
             <p className={styles.contactInfoText}>
               Whether it&apos;s a freelance project, full‑time role, or just a
               technical conversation — reach out and let&apos;s talk.
             </p>
-
             <div className={styles.contactLinks}>
               {[
                 {
@@ -504,7 +416,6 @@ function Contact() {
             </div>
           </div>
 
-          {/* Right: Form */}
           <div className={styles.contactForm} data-reveal>
             {status === "success" ? (
               <div className={styles.successMsg}>
@@ -549,11 +460,9 @@ function Contact() {
                     disabled={status === "loading"}
                   />
                 </div>
-
                 {status === "error" && (
                   <p className={styles.formError}>{errorMsg}</p>
                 )}
-
                 <button
                   className={`${styles.btnPrimary} ${status === "loading" ? styles.btnLoading : ""}`}
                   onClick={handleSubmit}

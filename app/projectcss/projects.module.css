@@ -1,0 +1,612 @@
+/* ─────────────────────────────────────────────────────────
+   IMPORTS
+───────────────────────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap");
+
+/* ─────────────────────────────────────────────────────────
+   TOKENS
+───────────────────────────────────────────────────────── */
+:root {
+  --bg:          #1A1A1D;
+  --bg-alt:      #1e1e22;
+  --border:      #3B1C32;
+  --accent:      #6A1E55;
+  --accent-soft: rgba(106, 30, 85, 0.18);
+  --accent-glow: rgba(106, 30, 85, 0.35);
+  --text-head:   #FFFFFF;
+  --text-sub:    #EDE9E3;
+  --text-body:   #D9D9D9;
+  --text-muted:  #9A9A9A;
+  --font-head:   "Rubik", sans-serif;
+  --font-body:   "Poppins", sans-serif;
+  --max-w:       1160px;
+  --radius:      12px;
+  --radius-sm:   8px;
+  --transition:  0.3s ease;
+}
+
+:global(*) { box-sizing: border-box; margin: 0; padding: 0; }
+:global(html) { scroll-behavior: smooth; }
+:global(body) {
+  background-color: var(--bg);
+  color: var(--text-body);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+:global(a) { text-decoration: none; color: inherit; }
+:global(button) { background: none; border: none; cursor: pointer; font-family: var(--font-body); }
+
+/* ─── Scroll reveal ─── */
+:global([data-reveal]) {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+:global([data-reveal].visible) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─────────────────────────────────────────────────────────
+   PAGE WRAPPER
+───────────────────────────────────────────────────────── */
+.pageWrapper {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ─────────────────────────────────────────────────────────
+   NAVBAR
+───────────────────────────────────────────────────────── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(26, 26, 29, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navInner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navBrand {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-head);
+  letter-spacing: 0.01em;
+  transition: color var(--transition);
+}
+
+.navBrand:hover { color: #c44d9a; }
+
+.backBtn {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.backBtn:hover {
+  color: var(--text-sub);
+  border-color: var(--accent);
+}
+
+/* ─────────────────────────────────────────────────────────
+   MAIN
+───────────────────────────────────────────────────────── */
+.main {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 108px 32px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+/* ─────────────────────────────────────────────────────────
+   PROJECT HERO
+───────────────────────────────────────────────────────── */
+.projectHero {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.projectTag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(106, 30, 85, 0.3);
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+.projectTitle {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  color: var(--text-head);
+  line-height: 1.1;
+}
+
+.projectMeta {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+/* ─────────────────────────────────────────────────────────
+   SECTION WRAPPER
+───────────────────────────────────────────────────────── */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ─────────────────────────────────────────────────────────
+   SECTION 1 — Top grid: image + summary
+───────────────────────────────────────────────────────── */
+.topGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* ─────────────────────────────────────────────────────────
+   IMAGE BOXES
+───────────────────────────────────────────────────────── */
+.imageBox {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  aspect-ratio: 16 / 10;
+  background: var(--bg-alt);
+}
+
+.imageBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.imageBox:hover img {
+  transform: scale(1.02);
+}
+
+/* Project image styling */
+.projectImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.imageBox:hover .projectImage {
+  transform: scale(1.02);
+}
+.imagePlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(59, 28, 50, 0.12);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+.imagePlaceholderText {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0 8px;
+}
+
+/* ─────────────────────────────────────────────────────────
+   SUMMARY BOX
+───────────────────────────────────────────────────────── */
+.summaryBox {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.summaryTitle {
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-head);
+}
+
+.summaryText {
+  font-size: 0.95rem;
+  color: var(--text-body);
+  line-height: 1.85;
+}
+
+.summaryLinks {
+  margin-top: 8px;
+  display: flex;
+  gap: 12px;
+}
+
+.linkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-head);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.linkBtn:hover {
+  background: #7d2465;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(106, 30, 85, 0.35);
+}
+
+/* ─────────────────────────────────────────────────────────
+   SECTION 2 — Key Features
+───────────────────────────────────────────────────────── */
+.featuresBox {
+  background: rgba(59, 28, 50, 0.08);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.featuresTitle {
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-head);
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 40px;
+}
+
+.featureItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.featureDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent-glow);
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+
+.featureText {
+  font-size: 0.9rem;
+  color: var(--text-body);
+  line-height: 1.7;
+}
+
+/* ─────────────────────────────────────────────────────────
+   SECTION HEADING BLOCK
+───────────────────────────────────────────────────────── */
+.sectionHeadingBlock {
+  margin-bottom: 8px;
+}
+
+.bigSectionTitle {
+  font-family: var(--font-head);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: var(--text-head);
+  margin-bottom: 16px;
+  position: relative;
+  padding-left: 18px;
+}
+
+.bigSectionTitle::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 70%;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.bigSectionIntro {
+  font-size: 0.975rem;
+  color: var(--text-body);
+  line-height: 1.85;
+  max-width: 780px;
+}
+
+/* ─────────────────────────────────────────────────────────
+   DASHBOARD BLOCKS — images left, text right (alternating)
+───────────────────────────────────────────────────────── */
+.dashboardBlock {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(59, 28, 50, 0.06);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.dashboardBlock:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 32px rgba(106, 30, 85, 0.1);
+}
+
+/* Reverse layout: text left, images right */
+.dashboardBlockReverse {
+  direction: rtl;
+}
+
+.dashboardBlockReverse > * {
+  direction: ltr;
+}
+
+/* Images column: 1 big on top, 2 small below */
+.dashboardImages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dashboardImgMain {
+  width: 100%;
+}
+
+.dashboardImgMain .imageBox {
+  aspect-ratio: 16 / 9;
+}
+
+.dashboardImgRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.dashboardImgRow .imageBox {
+  aspect-ratio: 16 / 9;
+}
+
+/* Image styling inside dashboard */
+.dashboardMainImg,
+.dashboardSmallImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.imageBox:hover .dashboardMainImg,
+.imageBox:hover .dashboardSmallImg {
+  transform: scale(1.02);
+}
+
+/* Text column */
+.dashboardText {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dashboardLabelRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dashboardDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(106, 30, 85, 0.5);
+  flex-shrink: 0;
+}
+
+.dashboardSubTitle {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-head);
+}
+
+.dashboardDesc {
+  font-size: 0.95rem;
+  color: var(--text-body);
+  line-height: 1.85;
+}
+/* ─────────────────────────────────────────────────────────
+   MODULE CARDS GRID
+───────────────────────────────────────────────────────── */
+.modulesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.moduleCard {
+  background: rgba(30, 30, 34, 0.8);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.moduleCard:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 28px rgba(106, 30, 85, 0.15);
+}
+
+.moduleCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.moduleDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 6px rgba(106, 30, 85, 0.5);
+  flex-shrink: 0;
+}
+
+.moduleTitle {
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-head);
+}
+
+.moduleDesc {
+  font-size: 0.875rem;
+  color: var(--text-body);
+  line-height: 1.75;
+}
+
+/* ─────────────────────────────────────────────────────────
+   INFO CARDS — Technical + Outcome
+───────────────────────────────────────────────────────── */
+.infoCard {
+  background: rgba(59, 28, 50, 0.08);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.infoCardAccent {
+  border-color: var(--accent);
+  background: rgba(106, 30, 85, 0.08);
+}
+
+.infoCardTitle {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-head);
+}
+
+.infoCardText {
+  font-size: 0.975rem;
+  color: var(--text-body);
+  line-height: 1.9;
+  max-width: 860px;
+}
+
+/* ─────────────────────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .modulesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding: 96px 20px 60px;
+    gap: 48px;
+  }
+
+  .topGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .featuresBox {
+    padding: 28px 20px;
+  }
+
+  .featuresGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .navInner {
+    padding: 0 20px;
+  }
+
+  .dashboardBlock {
+    grid-template-columns: 1fr;
+    padding: 24px 16px;
+    gap: 28px;
+  }
+
+  .dashboardBlockReverse {
+    direction: ltr;
+  }
+
+  .dashboardImgRow {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .modulesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .infoCard {
+    padding: 28px 20px;
+  }
+}
+
